@@ -29,8 +29,15 @@ def api(path: str, payload: dict | None = None) -> dict:
                   headers={"Authorization": f"Bearer {KEY}",
                            "Content-Type": "application/json",
                            "User-Agent": "senja-steady-crypto/1.0"})
-    with urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode())
+    last = None
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode())
+        except Exception as exc:  # transient disconnects are common
+            last = exc
+            time.sleep(2 * (attempt + 1))
+    raise last
 
 
 def hourly_closes(symbol: str) -> list[float]:
@@ -72,7 +79,7 @@ def place(state: dict, symbol: str, side: str, qty: float) -> dict:
 
 def positions_usd() -> tuple[dict[str, float], dict[str, float]]:
     raw = api("/v1/positions")
-    items = raw.get("positions", raw if isinstance(raw, list) else [])
+    items = raw.get("items") or raw.get("positions") or (raw if isinstance(raw, list) else [])
     usd, qty = {}, {}
     for p in items:
         q = float(p.get("qty", 0))

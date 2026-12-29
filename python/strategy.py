@@ -8,7 +8,7 @@ from __future__ import annotations
 
 UNIVERSE = ["BTC-USD", "ETH-USD", "SOL-USD"]
 MAX_WEIGHT_EACH = 0.04          # 4% of equity per coin, 12% gross max
-TRANCHE_USD = 800.0             # max notional moved per coin per tick
+TRANCHE_USD = 500.0             # max notional moved per coin per tick
 MIN_ORDER_USD = 250.0
 DEADBAND_USD = 400.0            # ignore drift smaller than this
 

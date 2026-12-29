@@ -20,7 +20,7 @@ def test_targets_capped():
 def test_tranches_and_deadband():
     trades = plan_trades(100_000, {}, {"BTC-USD": True, "ETH-USD": False, "SOL-USD": True})
     assert {t["symbol"] for t in trades} == {"BTC-USD", "SOL-USD"}
-    assert all(t["notional"] == 800 for t in trades)
+    assert all(t["notional"] == 500 for t in trades)
     assert plan_trades(100_000, {"BTC-USD": 3_900}, {"BTC-USD": True}) == []
 
 def test_sell_never_exceeds_holdings():
